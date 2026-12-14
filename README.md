@@ -78,7 +78,7 @@ rascolearn/        the RascoLearn app (Python standard-library server + static f
 
 There are no source PDFs, question-bank exports, databases, OCR caches, generated worksheets or student data in this repository. Much of that material is copyrighted, and student records are private. The `.gitignore` is an allow-list, so only code and documentation can be committed. The code needs a corpus of your own to produce anything.
 
-A few site-specific build rules live in a git-ignored `_build/local_rules.json`, loaded by `_build/scripts/local_rules.py`. They cover folders named for individual people, publishers whose material is excluded, and a handful of answers read by hand from copyrighted pages. Without that file the scripts fall back to neutral defaults. A few one-off maintenance scripts tied to the private archive also stay local.
+A few site-specific build rules live in a git-ignored `_build/local_rules.json`, loaded by `_build/scripts/local_rules.py`. They cover folders named for individual people, publishers whose material is excluded, and a handful of answers read by hand from copyrighted pages. Without that file the scripts fall back to neutral defaults.
 
 ## Built with
 
