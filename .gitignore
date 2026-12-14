@@ -12,7 +12,17 @@
 /_build/*
 !/_build/pyproject.toml
 !/_build/uv.lock
-# HOLD: _build/scripts/ is not published until its privacy review is done.
+!/_build/scripts/
+# One-off maintenance scripts tied to the private source archive stay local.
+/_build/scripts/analyze_structure.py
+/_build/scripts/apply_dupes.py
+/_build/scripts/estimate_overlap.py
+/_build/scripts/overnight-2026-11-14.sh
+/_build/scripts/pairing2.py
+/_build/scripts/plan_dupes.py
+/_build/scripts/student_scan.py
+/_build/scripts/trash_students.py
+# Site-specific rules (_build/local_rules.json) are covered by /_build/* above and never committed.
 
 # Library: schema and design notes only (library.db is rebuilt from the scripts)
 !/Tutoring Library/
