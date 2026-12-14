@@ -1,0 +1,315 @@
+\documentclass{article}
+\usepackage[letterpaper, top=1.05in, bottom=0.7in, left=0.5in, right=0.5in, headheight=0.5in, footskip=0.25in]{geometry}
+\usepackage{fancyhdr,xcolor,multicol,multirow,mdframed,enumitem,ragged2e,ulem,setspace,tikz,pgfplots,array,makecell}
+\usepackage{amsmath,tkz-euclide,graphicx}
+\usetikzlibrary{arrows.meta,math,calc,patterns}
+\pgfplotsset{compat=1.18}
+\usepackage[none]{hyphenat}
+
+\definecolor{verylightgray}{gray}{0.95}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[C]{%
+  \begin{minipage}{\textwidth}
+    \hspace{2mm}\colorbox{black}{\rule{0mm}{0.5in}\rule{2mm}{0in}}%
+    \raisebox{-0.5pt}{\colorbox{verylightgray}{
+      \begin{tikzpicture}
+        \hspace{-2pt}
+        \node[circle,fill=white,minimum size=13mm] (a) at (\dimexpr\textwidth/2\relax,0){};
+        \node[text width=\dimexpr\textwidth-18mm\relax,align=center,font=\fontfamily{phv}\selectfont] at (a) {\parbox{\dimexpr\textwidth-18mm\relax}{\centering \setstretch{1.2} \textbf{
+        Original Paper SAT Math Practice 1: Section 3 (No Calculator)}\\
+        Original questions, not from the College Board}};
+      \end{tikzpicture}}}%
+    \colorbox{black}{\rule{0mm}{0.5in}\rule{2mm}{0in}}%
+  \end{minipage}}
+
+\fancyfoot[C]{%
+  \fboxsep=0pt
+  \colorbox{white}{\parbox[b][0.25in][c]{\dimexpr\textwidth-2\fboxsep\relax}{\centering{\fontfamily{phv}\selectfont\bfseries\thepage}}}}
+
+\newcounter{question}
+\setcounter{question}{0}
+\newcounter{choice}
+\renewcommand{\thechoice}{\Alph{choice}}
+
+\newmdenv[
+  backgroundcolor=white,
+  skipabove=0mm,
+  skipbelow=4mm,
+  innerleftmargin=6pt,
+  innerrightmargin=0pt,
+  innertopmargin=0pt,
+  innerbottommargin=10pt,
+  leftmargin=19pt,
+  rightmargin=6pt,
+  topline=false,
+  bottomline=false,
+  rightline=false,
+  leftline=false,
+  nobreak=true, % really important!
+  ]{question}
+
+\newenvironment{choices}{% choices environment
+  \begin{enumerate}[label=\Alph*), leftmargin=*, align=left, labelsep=2mm, itemsep=0pt, topsep=2pt]% topsep: space above q's
+  \setcounter{choice}{0}
+}{%
+  \end{enumerate}%
+}
+
+\newcommand{\newquestion}[2]{%
+   \begin{question}
+   \stepcounter{question}
+   \noindent\hspace*{-19pt}\colorbox{black}{\parbox[c][2.2mm][c]{1.4em}{\centering\textcolor{white}{\thequestion}}}% Black box with q#
+   \noindent\colorbox{lightgray}{\rule{0mm}{2mm}\makebox[80mm][r]{\parbox[c][2.2mm][c]{80mm}{\centering\small\textsf{\textcolor{white}{#1}}}}}% make textcolor lightgray to hide question data
+   \vspace{6pt} % space under bar
+   \RaggedRight
+   \setlength{\parskip}{8pt} % Set 8pt as vertical space between paragraphs
+   \setstretch{1.05} % Increase line spacing to 1.05
+   #2
+   \end{question}
+}
+
+\newcommand{\block}[1]{\vspace{-3pt}\par\addtolength{\leftskip}{3mm}#1\par\addtolength{\leftskip}{-3mm}\vspace{-3pt}}
+\newcommand{\blank}{\underline{\hspace{4em}} }
+
+\newcommand{\bulletpar}{\everypar{\hangindent=1em\hangafter=1\noindent$\bullet$\hspace{0.5em}\vspace{-0.5pt}}}
+\newcommand{\notes}[1]{\begin{minipage}{\linewidth}\setstretch{1.1}\bulletpar #1\end{minipage}\vspace{4pt}}
+
+\begin{document}
+\begin{multicols}{2}
+\setlength{\columnseprule}{0.4pt}
+\def\columnseprulecolor{\color{gray}}
+
+\newquestion{Original; Linear equations in 1 var.; Easy}{ % right answer: C
+$$4x-9=2x+5$$
+What value of $x$ is the solution to the given equation?
+  \begin{choices}
+    \item $2$
+    \item $\dfrac{7}{3}$
+    \item $7$
+    \item $14$
+  \end{choices}}
+
+\newquestion{Original; Linear functions; Easy}{ % right answer: B
+$$C(n)=1.25n+40$$
+The function $C$ gives the cost, in dollars, for a bakery to produce $n$ loaves of bread in one day. What is the best interpretation of 40 in this context?
+  \begin{choices}
+    \item The cost, in dollars, to produce each loaf of bread
+    \item The cost, in dollars, the bakery pays for the day even if it produces no loaves
+    \item The number of loaves of bread the bakery produces each day
+    \item The total cost, in dollars, to produce 1.25 loaves of bread
+  \end{choices}}
+
+\newquestion{Original; Systems of linear equations; Easy}{ % right answer: B
+$$y=3x-2$$
+$$y=-x+10$$
+What is the solution $(x,y)$ to the given system of equations?
+  \begin{choices}
+    \item $(2,4)$
+    \item $(3,7)$
+    \item $(4,10)$
+    \item $(7,3)$
+  \end{choices}}
+
+\newquestion{Original; Linear equations in 2 vars.; Easy}{ % right answer: A
+Tickets to a school play cost \$6 for students and \$10 for adults. On opening night, the school collected a total of \$1,180 from ticket sales. Which equation represents this situation, where $s$ is the number of student tickets and $a$ is the number of adult tickets sold on opening night?
+  \begin{choices}
+    \item $6s+10a=1{,}180$
+    \item $10s+6a=1{,}180$
+    \item $16(s+a)=1{,}180$
+    \item $6s-10a=1{,}180$
+  \end{choices}}
+
+\newquestion{Original; Equivalent expressions; Easy}{ % right answer: B
+Which expression is equivalent to \mbox{$(2x^2-3x+5)-(x^2+4x-1)$}?
+  \begin{choices}
+    \item $x^2+x+4$
+    \item $x^2-7x+6$
+    \item $x^2-x+4$
+    \item $3x^2+x+4$
+  \end{choices}}
+
+\newquestion{Original; Nonlinear equations in 1 var.; Medium}{ % right answer: B
+$$|2x-6|=10$$
+What are all the possible solutions to the given equation?
+  \begin{choices}
+    \item $-8$ and $2$
+    \item $-2$ and $8$
+    \item $2$ and $8$
+    \item $-8$ and $-2$
+  \end{choices}}
+
+\newquestion{Original; Linear functions; Medium}{ % right answer: B
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=6.2cm, height=5.4cm, axis lines=middle, xmin=-2.5, xmax=8.5, ymin=-2.5, ymax=6.5,
+  xtick={-2,2,4,6,8}, ytick={-2,2,4,6}, grid=both, minor tick num=1, grid style={gray!30}, minor grid style={gray!15},
+  xlabel={$x$}, ylabel={$y$}, tick label style={font=\scriptsize}, every axis x label/.style={at={(ticklabel* cs:1.02)}, anchor=west},
+  every axis y label/.style={at={(ticklabel* cs:1.02)}, anchor=south}]
+\addplot[thick, domain=-1.5:8, samples=2] {-2/3*x+4};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The graph of the linear function $f$ is shown, where $y=f(x)$. Which equation defines $f$?
+  \begin{choices}
+\setstretch{1.6}
+    \item $f(x)=-\dfrac{3}{2}x+4$
+    \item $f(x)=-\dfrac{2}{3}x+4$
+    \item $f(x)=\dfrac{2}{3}x+4$
+    \item $f(x)=-\dfrac{2}{3}x+6$
+  \end{choices}}
+
+\newquestion{Original; Equivalent expressions; Medium}{ % right answer: A
+Which expression is equivalent to $\dfrac{(x^3y^{-2})^2}{xy^{-5}}$, where $x>0$ and $y>0$?
+  \begin{choices}
+    \item $x^5y$
+    \item $x^5y^{-9}$
+    \item $x^7y$
+    \item $x^4y^9$
+  \end{choices}}
+
+\newquestion{Original; Nonlinear functions; Medium}{ % right answer: B
+$$f(x)=(x-3)^2-16$$
+The function $f$ is defined by the given equation. Which of the following is an $x$-intercept of the graph of $y=f(x)$ in the $xy$-plane?
+  \begin{choices}
+    \item $(-3,0)$
+    \item $(-1,0)$
+    \item $(3,0)$
+    \item $(16,0)$
+  \end{choices}}
+
+\newquestion{Original; Linear inequalities; Medium}{ % right answer: B
+A delivery van can carry a load of at most 1,500 pounds, including the driver. The driver weighs 180 pounds, and each package weighs 24 pounds. Which inequality represents the possible numbers of packages, $p$, the van can carry on a trip with this driver?
+  \begin{choices}
+    \item $24p\le 1{,}500$
+    \item $180+24p\le 1{,}500$
+    \item $180p+24\le 1{,}500$
+    \item $180+24p\ge 1{,}500$
+  \end{choices}}
+
+\newquestion{Original; Systems of linear equations; Medium}{ % right answer: B
+$$3x+ky=8$$
+$$6x-4y=5$$
+In the given system of equations, $k$ is a constant. For what value of $k$ does the system have no solution?
+  \begin{choices}
+    \item $-4$
+    \item $-2$
+    \item $2$
+    \item $4$
+  \end{choices}}
+
+\newquestion{Original; Equivalent expressions; Medium}{ % right answer: A
+$$\frac{3}{x+2}-\frac{1}{x-2}=\frac{k}{x^2-4}$$
+The given equation is true for all $x>2$, where $k$ is an expression in terms of $x$. Which of the following is $k$?
+  \begin{choices}
+    \item $2x-8$
+    \item $2x-4$
+    \item $4x-4$
+    \item $2x+4$
+  \end{choices}}
+
+\newquestion{Original; Circles; Medium}{ % right answer: B
+$$x^2+y^2-8x+6y=11$$
+The graph of the given equation in the $xy$-plane is a circle. What is the length of the circle's radius?
+  \begin{choices}
+    \item $\sqrt{11}$
+    \item $6$
+    \item $11$
+    \item $36$
+  \end{choices}}
+
+\newquestion{Original; Circles (radians); Medium}{ % right answer: C
+Points $A$ and $B$ lie on a circle with center $O$. The measure of central angle $AOB$ is $\dfrac{\pi}{3}$ radians, and the length of minor arc $AB$ is $4\pi$. What is the circumference of the circle?
+  \begin{choices}
+    \item $8\pi$
+    \item $12\pi$
+    \item $24\pi$
+    \item $48\pi$
+  \end{choices}}
+
+\newquestion{Original; Polynomial identities; Hard}{ % right answer: C
+$$(ax-2)(3x^2+bx+5)=6x^3+8x^2-4x-10$$
+The given equation is true for all values of $x$, where $a$ and $b$ are constants. What is the value of $ab$?
+  \begin{choices}
+    \item $7$
+    \item $12$
+    \item $14$
+    \item $21$
+  \end{choices}}
+
+\newquestion{Original; Linear equations in 1 var.; Easy}{ % right answer: 7
+If $5(t-2)=3t+4$, what is the value of $t$?
+}
+
+\newquestion{Original; Lines, angles, and triangles; Medium}{ % right answer: 70
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (B) at (0,0); \coordinate (C) at (2.4,0); \coordinate (A) at (1.2,3.3);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$};
+\draw ($(A)!0.5!(B)$) ++(-0.12,-0.07) -- ++(0.24,0.14);
+\draw ($(A)!0.5!(C)$) ++(-0.12,0.07) -- ++(0.24,-0.14);
+\node at ($(A)+(0,-0.95)$) {\small $40^\circ$};
+\node at ($(B)+(0.52,0.33)$) {\small $x^\circ$};
+\end{tikzpicture}
+\end{center}
+In triangle $ABC$ shown, $AB=AC$. What is the value of $x$?
+}
+
+\newquestion{Original; Nonlinear functions; Easy}{ % right answer: 44
+The function $g$ is defined by $g(x)=2x^2-3x$. What is the value of $g(-4)$?
+}
+
+\newquestion{Original; Linear equations in 1 var.; Medium}{ % right answer: 3/4 or .75
+$$\dfrac{2}{3}a+\dfrac{1}{4}=\dfrac{3}{4}$$
+What value of $a$ is the solution to the given equation?
+}
+
+\newquestion{Original; Nonlinear functions; Hard}{ % right answer: 8
+$$y=x^2-8x+15$$
+In the $xy$-plane, the graph of the given equation intersects the horizontal line $y=k$, where $k$ is a constant, at exactly two points. The two points are 6 units apart. What is the value of $k$?
+}
+
+\end{multicols}
+
+\clearpage
+\section*{\fontfamily{phv}\selectfont Answer Key}
+{\fontfamily{phv}\selectfont\small
+\begin{tabular}{rl@{\hspace{2.5em}}rl@{\hspace{2.5em}}rl@{\hspace{2.5em}}rl}
+1 & C & 6 & B & 11 & B & 16 & 7 \\
+2 & B & 7 & B & 12 & A & 17 & 70 \\
+3 & B & 8 & A & 13 & B & 18 & 44 \\
+4 & A & 9 & B & 14 & C & 19 & 3/4 or .75 \\
+5 & B & 10 & B & 15 & C & 20 & 8 \\
+\end{tabular}}
+
+\vspace{1em}
+{\small\setstretch{1.15}
+\begin{enumerate}[leftmargin=2.2em, itemsep=1pt]
+\item $2x=14$, so $x=7$.
+\item 40 is the cost when $n=0$: the bakery's fixed daily cost.
+\item $3x-2=-x+10$ gives $x=3$, then $y=7$.
+\item Revenue is $6s$ from students plus $10a$ from adults.
+\item $2x^2-x^2=x^2$, $\;-3x-4x=-7x$, $\;5-(-1)=6$.
+\item $2x-6=10$ or $2x-6=-10$, so $x=8$ or $x=-2$.
+\item The line passes through $(0,4)$ and $(6,0)$, so the slope is $-\tfrac{4}{6}=-\tfrac{2}{3}$.
+\item $\dfrac{x^6y^{-4}}{xy^{-5}}=x^{5}y^{1}$.
+\item $(x-3)^2=16$ gives $x=7$ or $x=-1$; only $(-1,0)$ is listed.
+\item Driver plus packages: $180+24p$ can be at most 1,500.
+\item No solution when the lines are parallel and distinct: $\tfrac{3}{6}=\tfrac{k}{-4}$ gives $k=-2$, and $\tfrac{8}{5}\ne\tfrac{1}{2}$.
+\item Over the common denominator $x^2-4$: $3(x-2)-(x+2)=2x-8$.
+\item $(x-4)^2+(y+3)^2=11+16+9=36$, so the radius is 6.
+\item Arc length $=r\theta$: $r\cdot\tfrac{\pi}{3}=4\pi$, so $r=12$ and the circumference is $2\pi(12)=24\pi$.
+\item Match coefficients: $3a=6$, so $a=2$; the $x^2$ term is $ab-6=8$, so $ab=14$ (and $b=7$ checks: $5a-2b=-4$).
+\item $5t-10=3t+4$, $2t=14$, $t=7$.
+\item Base angles are equal: $2x+40=180$, $x=70$.
+\item $2(16)-3(-4)=32+12=44$.
+\item $\tfrac{2}{3}a=\tfrac{1}{2}$, so $a=\tfrac{3}{4}$.
+\item The parabola is symmetric about $x=4$, so the points are at $x=4\pm3$, that is $x=1$ and $x=7$; $k=1-8+15=8$.
+\end{enumerate}}
+
+\end{document}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local workspace for tutoring sessions and SAT Math practice">
+  <title>RascoLearn</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">rl</span> RascoLearn</div>
+    <div id="mode" class="mode">Local demo</div>
+  </header>
+  <div class="layout">
+    <aside class="roster" aria-label="Student roster">
+      <h2>Students</h2>
+      <div id="students" class="student-list"></div>
+    </aside>
+    <main class="session">
+      <header class="session-header">
+        <p class="exam">SAT Math</p>
+        <h1 id="learner">Student workspace</h1>
+        <p class="goal" id="goal"></p>
+      </header>
+      <section class="conversation" aria-label="Student conversation">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div class="composer">
+          <div class="quick-actions">
+            <button id="plan" type="button" class="secondary">Plan next lesson</button>
+            <button id="make" type="button" class="secondary">Build worksheet</button>
+          </div>
+          <form id="chat" class="chat-form">
+            <label class="sr-only" for="prompt">Message</label>
+            <textarea id="prompt" name="prompt" rows="1" maxlength="4000" required placeholder="Ask about this student’s work…"></textarea>
+            <button type="submit">Send</button>
+          </form>
+          <p id="status" role="status"></p>
+        </div>
+      </section>
+      <section id="practice" class="practice" aria-labelledby="practice-title">
+        <div class="section-head">
+          <h2 id="practice-title">Worksheets</h2>
+          <label class="focus">Focus <select id="focus">
+            <option value="mixed">Mixed</option>
+            <option value="monic">Monic</option>
+            <option value="nonmonic">Nonmonic</option>
+          </select></label>
+        </div>
+        <div id="worksheets" class="worksheet-list"></div>
+      </section>
+    </main>
+    <aside class="record" aria-labelledby="record-title">
+      <h2 id="record-title">Student record</h2>
+      <section aria-labelledby="practice-snapshot-title">
+        <h3 id="practice-snapshot-title">Latest practice</h3>
+        <div id="snapshot"></div>
+      </section>
+      <section aria-labelledby="note-title">
+        <h3 id="note-title">Session notes</h3>
+        <form id="note-form" class="stack">
+          <label class="sr-only" for="note">Session note</label>
+          <textarea id="note" name="note" rows="3" required maxlength="4000" placeholder="What did you observe?"></textarea>
+          <div class="quick-actions">
+            <button id="draft-note" type="button" class="secondary">Draft note</button>
+            <button type="submit" class="secondary">Save note</button>
+          </div>
+        </form>
+        <ul id="notes" class="timeline"></ul>
+      </section>
+      <section aria-labelledby="milestone-title">
+        <h3 id="milestone-title">Scores &amp; milestones</h3>
+        <details>
+          <summary>Add a result</summary>
+          <form id="milestone-form" class="stack">
+            <label>Milestone <input name="milestone" maxlength="100" placeholder="e.g. Official SAT Math" required></label>
+            <label>Value <input name="value" maxlength="100" placeholder="e.g. 680" required></label>
+            <button type="submit" class="secondary">Save result</button>
+          </form>
+        </details>
+        <ul id="milestones" class="timeline"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="answers-dialog" aria-labelledby="answers-title">
+    <form id="answers-form">
+      <div class="section-head">
+        <h2 id="answers-title">Record answers</h2>
+        <button type="button" id="close-answers" class="secondary">Close</button>
+      </div>
+      <p class="muted">Enter a choice letter or a number. Blank fields count as unanswered.</p>
+      <div id="answer-fields" class="answer-fields"></div>
+      <p id="answers-status" role="status"></p>
+      <button type="submit">Grade and save</button>
+    </form>
+  </dialog>
+</body>
+</html>

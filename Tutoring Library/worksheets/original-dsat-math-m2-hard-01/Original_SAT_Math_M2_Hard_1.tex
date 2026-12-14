@@ -1,0 +1,343 @@
+\documentclass{article}
+\usepackage[letterpaper, top=1.05in, bottom=0.7in, left=0.5in, right=0.5in, headheight=0.5in, footskip=0.25in]{geometry}
+\usepackage{fancyhdr,xcolor,multicol,multirow,mdframed,enumitem,ragged2e,ulem,setspace,tikz,pgfplots,array,makecell,lastpage,refcount}
+\usepackage{amsmath,tkz-euclide,graphicx}
+\usetikzlibrary{arrows.meta,math,calc,patterns}
+\pgfplotsset{compat=1.18}
+\usepackage[none]{hyphenat}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{crimson}
+
+\definecolor{verylightgray}{gray}{0.95}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\rmdefault}{Crimson}
+\DeclareTextFontCommand{\textit}{\fontfamily{cmr}\itshape} % Use default LaTeX font for italics
+
+\fancyhead[L]{%
+  \begin{tikzpicture}[overlay]
+    \fill[black] (2.2mm, 11.5mm) rectangle ++(4mm, -15.5mm);
+    \fill[verylightgray] (6.2mm, 11.5mm) rectangle ++(179mm, -15.5mm);
+    \node[anchor=north west, font=\bfseries\fontfamily{phv}\selectfont, scale=4.3] at (4mm, 14.6mm) {2};
+    \node[anchor=north west, font=\bfseries\fontfamily{phv}\selectfont, scale=4.3] at (168mm, 14.6mm) {2};
+    \fill[black] (184.1mm, 11.5mm) rectangle ++(4mm, -15.5mm);
+    \fill[white] (55mm, -3.2mm) -- ++(7mm, 7mm) -- ++(-7mm, 7mm) -- ++(-7mm, -7mm) -- cycle;
+    \fill[white] (134.8mm, -3.2mm) -- ++(7mm, 7mm) -- ++(-7mm, 7mm) -- ++(-7mm, -7mm) -- cycle;
+    \node[anchor=north west, text width=157.4mm, font=\bfseries\fontfamily{phv}\selectfont, align=center] at (15mm, 9.1mm) {Original SAT Math Module 2 (Hard), Practice Set 1};
+    \node[anchor=north west, text width=157.4mm, font=\fontfamily{phv}\selectfont, align=center] at (15mm, 4.0mm) {Original questions, not from the College Board};
+  \end{tikzpicture}%
+}
+
+\fancyfoot[C]{%
+  \begin{tikzpicture}[overlay, remember picture]
+    \node[anchor=south west, font=\bfseries\fontfamily{phv}\selectfont, yshift=30pt, xshift=40pt] at (current page.south west) {Original.1 Math-2};
+    \node[anchor=south, font=\bfseries\fontfamily{phv}\selectfont, yshift=30pt] at (current page.south) {\thepage};
+    \ifnum\value{page}<\getpagerefnumber{LastPage}
+      \fill[lightgray] (65.5mm, 4.2mm) -- ++(25mm, 0mm) -- ++(0mm, 1mm) -- ++(3.5mm, -3.5mm) -- ++(-3.5mm, -3.5mm) -- ++(0mm, 1mm) -- ++(-25mm, 0mm) -- cycle;
+      \node[anchor=south east, font=\bfseries\fontfamily{phv}\selectfont, yshift=30pt, xshift=-51pt, text=white] at (current page.south east) {\textcolor{white}{C\kern0.1emO\kern0.1emN\kern0.1emT\kern0.1emI\kern0.1emN\kern0.1emU\kern0.1emE}};
+    \fi
+  \end{tikzpicture}
+}
+
+\newcounter{question}
+\setcounter{question}{0}
+\newcounter{choice}
+\renewcommand{\thechoice}{\Alph{choice}}
+
+\newmdenv[
+  backgroundcolor=white,
+  skipabove=0mm,
+  skipbelow=4mm,
+  innerleftmargin=6pt,
+  innerrightmargin=0pt,
+  innertopmargin=0pt,
+  innerbottommargin=10pt,
+  leftmargin=19pt,
+  rightmargin=6pt,
+  topline=false,
+  bottomline=false,
+  rightline=false,
+  leftline=false,
+  nobreak=true, % really important!
+  ]{question}
+
+\newenvironment{choices}{% choices environment
+  \begin{enumerate}[label=\Alph*), leftmargin=*, align=left, labelsep=2mm, itemsep=0pt, topsep=2pt]% topsep: space above q's
+  \setcounter{choice}{0}
+}{%
+  \end{enumerate}%
+}
+
+\newcommand{\newquestion}[2]{%
+   \begin{question}
+   \stepcounter{question}
+   \noindent\hspace*{-19pt}\colorbox{black}{\parbox[c][2.2mm][c]{1.4em}{\centering\textcolor{white}{\thequestion}}}% Black box with q#
+   \noindent\colorbox{lightgray}{\rule{0mm}{2mm}\makebox[80mm][r]{\parbox[c][2.2mm][c]{80mm}{\centering\small\textsf{\textcolor{lightgray}{#1}}}}}% Gray box
+   \vspace{6pt} % space under bar
+   \RaggedRight
+   \setlength{\parskip}{8pt} % Set 8pt as vertical space between paragraphs
+   \setstretch{1.05} % Increase line spacing to 1.05
+   #2
+   \end{question}
+}
+
+\newcommand{\block}[1]{\vspace{-3pt}\par\addtolength{\leftskip}{3mm}#1\par\addtolength{\leftskip}{-3mm}\vspace{-3pt}}
+\newcommand{\blank}{\underline{\hspace{4em}} }
+
+\newcommand{\bulletpar}{\everypar{\hangindent=1em\hangafter=1\noindent$\bullet$\hspace{0.5em}\vspace{-0.5pt}}}
+\newcommand{\notes}[1]{\begin{minipage}{\linewidth}\setstretch{1.1}\bulletpar #1\end{minipage}\vspace{4pt}}
+
+\begin{document}
+\begin{multicols}{2}
+\setlength{\columnseprule}{0.4pt}
+\def\columnseprulecolor{\color{gray}}
+
+\newquestion{Original.1 M2\#}{ % right answer: D | Algebra; Linear equations in two variables; Medium
+$$14x+9y=1{,}260$$
+A research lab budgets \$1,260 to rent two instruments. The given equation represents the possible combinations of $x$ hours of centrifuge time and $y$ hours of microscope time the lab can rent for exactly \$1,260. If the lab increases its centrifuge time by 18 hours, by how many hours must it decrease its microscope time to keep the total at \$1,260?
+\begin{choices}
+    \item 9
+    \item 14
+    \item 18
+    \item 28
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: C | Advanced Math; Nonlinear equations in one variable and systems; Medium
+$$F=\dfrac{kq_1q_2}{r^2}$$
+The given equation relates the magnitude of the electric force $F$ between two charged particles, the charges $q_1$ and $q_2$ of the particles, the distance $r$ between them, and a constant $k$. All of the quantities are positive. Which equation correctly expresses $r$ in terms of $F$, $k$, $q_1$, and $q_2$?
+\begin{choices}
+\setstretch{2.1}
+    \item $r=\sqrt{\dfrac{F}{kq_1q_2}}$
+    \item $r=\dfrac{kq_1q_2}{F^2}$
+    \item $r=\sqrt{\dfrac{kq_1q_2}{F}}$
+    \item $r=\dfrac{\sqrt{kq_1q_2}}{F}$
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: B | Problem-Solving and Data Analysis; One-variable data; Medium
+Data set A consists of 7 numbers with a mean of 20 and a median of 18. Data set B is created by increasing the greatest number in data set A by 14. Which statement correctly compares data set B with data set A?
+\begin{choices}
+    \item The mean and the median both increase by 2.
+    \item The mean increases by 2, and the median is unchanged.
+    \item The mean is unchanged, and the median increases by 2.
+    \item The mean increases by 14, and the median is unchanged.
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: A | Algebra; Linear inequalities in one or two variables; Medium
+\vspace{-4mm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[scale only axis, xscale=0.72, yscale=0.62, xmin=-2.4, xmax=8.4, ymin=-2.4, ymax=6.4,
+    axis lines=center, axis line style={-{Latex[length=2.5mm, width=1.3mm]}, very thick, shorten >=-3.5mm},
+    xtick={-2,2,4,6,8}, minor xtick={-1,1,3,5,7}, ytick={-2,2,4,6}, minor ytick={-1,1,3,5}, axis on top,
+    grid=both, grid style={draw=black!35}, minor grid style={draw=black!35}, major tick length=0.5ex, tick label style={font=\small},
+    xticklabel style={fill=white, inner sep=1pt}, yticklabel style={fill=white, inner sep=1pt}, clip=false]
+\fill[gray!35] (axis cs:-2.4,4.2) -- (axis cs:8.4,-1.2) -- (axis cs:8.4,-2.4) -- (axis cs:-2.4,-2.4) -- cycle;
+\addplot[dashed, ultra thick, domain=-2.4:8.4, samples=2] {-x/2+3};
+\node at (axis cs:9.2,0) {$x$}; \node at (axis cs:0,7.2) {$y$}; \node at (axis cs:-0.45,-0.45) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The shaded region shown represents the solutions to which inequality?
+\begin{choices}
+    \item $x+2y<6$
+    \item $x+2y>6$
+    \item $2x+y<6$
+    \item $x+2y\le 6$
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: C | Algebra; Linear functions; Medium
+\vspace{-4mm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[scale only axis, xscale=0.66, yscale=0.6, xmin=0, xmax=14.4, ymin=0, ymax=36.5,
+    axis lines=left, axis line style={-{Latex[length=2.5mm, width=1.3mm]}, very thick},
+    xtick={0,2,...,14}, ytick={0,6,...,36}, grid=major, grid style={draw=black!35},
+    major tick length=0.5ex, tick label style={font=\small},
+    xlabel={Time (hours)}, ylabel={Height (centimeters)}, xlabel style={font=\small}, ylabel style={font=\small}, clip=false]
+\addplot[ultra thick, domain=0:12, samples=2] {30-2.5*x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The graph shows the height of a candle, in centimeters, $t$ hours after it was lit. What is the best interpretation of the $t$-intercept of the graph in this context?
+\begin{choices}
+    \item The candle was 12 centimeters tall when it was lit.
+    \item The height of the candle decreased by 12 centimeters each hour.
+    \item The candle had burned down completely 12 hours after it was lit.
+    \item The candle burned 12 centimeters in the first 30 hours.
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: B | Geometry and Trigonometry; Lines, angles, and triangles; Medium-Hard
+In triangle $ABC$, point $D$ lies on $\overline{AB}$ and point $E$ lies on $\overline{AC}$ such that $\overline{DE}$ is parallel to $\overline{BC}$. The lengths of $\overline{AD}$, $\overline{DB}$, $\overline{AE}$, and $\overline{EC}$ are 8, $x$, 6, and \mbox{$x-1$}, respectively. What is the value of $x$?
+\begin{choices}
+    \item 3
+    \item 4
+    \item 6
+    \item 8
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: A | Advanced Math; Nonlinear functions; Medium-Hard
+\vspace{-4mm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[scale only axis, xscale=0.72, yscale=0.66, xmin=-3.4, xmax=7.4, ymin=-4.4, ymax=6.4,
+    axis lines=center, axis line style={-{Latex[length=2.5mm, width=1.3mm]}, very thick, shorten >=-3.5mm},
+    xtick={-2,2,4,6}, minor xtick={-3,-1,1,3,5,7}, ytick={-4,-2,2,4,6}, minor ytick={-3,-1,1,3,5},
+    grid=both, grid style={draw=black!35}, minor grid style={draw=black!35}, major tick length=0.5ex, tick label style={font=\small},
+    xticklabel style={fill=white, inner sep=1pt}, yticklabel style={fill=white, inner sep=1pt}, clip=false]
+\addplot[smooth, ultra thick, domain=-1.08:5.08, samples=60] {(x-2)^2-3};
+\node[circle, fill=black, minimum size=5pt, inner sep=0pt] at (axis cs:2,-3) {};
+\node[circle, fill=black, minimum size=5pt, inner sep=0pt] at (axis cs:0,1) {};
+\node[circle, fill=black, minimum size=5pt, inner sep=0pt] at (axis cs:4,1) {};
+\node at (axis cs:8.2,0) {$x$}; \node at (axis cs:0,7.2) {$y$}; \node at (axis cs:-0.45,-0.45) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The graph of the quadratic function $f$ is shown, where \mbox{$y=f(x)$}. The function $g$ is defined by \mbox{$g(x)=f(x+3)-2$}. What is the minimum value of $g(x)$?
+\begin{choices}
+    \item $-5$
+    \item $-3$
+    \item $-1$
+    \item \ \ $1$
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: .018 | Problem-Solving and Data Analysis; Ratios, rates, proportional relationships, and units; Hard
+Under full sunlight, a certain solar panel produces 0.18 kilowatt of power per square meter of its surface. How many watts of power does the panel produce per square centimeter of its surface? \mbox{(1 kilowatt $=$ 1,000 watts} and \mbox{1 meter $=$ 100 centimeters.)}
+}
+
+\newquestion{Original.1 M2\#}{ % right answer: C | Algebra; Systems of two linear equations in two variables; Hard
+$$kx+3y=12$$
+$$4x+(k+1)y=16$$
+In the given system of equations, $k$ is a constant. The system has infinitely many solutions. What is the value of $k$?
+\begin{choices}
+    \item $-4$
+    \item $-3$
+    \item \ \ $3$
+    \item \ \ $4$
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: A | Advanced Math; Nonlinear equations in one variable and systems; Hard
+$$3x^2-(k+4)x+k=0$$
+In the given equation, $k$ is a constant. The sum of the solutions to the equation is 5. What is the product of the solutions to the equation?
+\begin{choices}
+\setstretch{1.9}
+    \item $\dfrac{11}{3}$
+    \item $5$
+    \item $\dfrac{22}{3}$
+    \item $11$
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: D | Geometry and Trigonometry; Right triangles and trigonometry; Hard
+\begin{center}
+\begin{tikzpicture}[scale=0.78]
+\coordinate (K) at (4,0); \coordinate (J) at (0,0); \coordinate (L) at (4,2.6);
+\draw[thick] (J) -- (K) -- (L) -- cycle;
+\draw (3.7,0) -- (3.7,0.3) -- (4,0.3);
+\node[below left] at (J) {$J$}; \node[below right] at (K) {$K$}; \node[above right] at (L) {$L$};
+\node[below] at (2,0) {31}; \node at (0.85,0.23) {\small $\theta$};
+\end{tikzpicture}
+\end{center}
+\textit{Note: Figure not drawn to scale.}
+
+In right triangle $JKL$ shown, the measure of angle $J$ is $\theta$. Which expression represents the length of $\overline{KL}$?
+\begin{choices}
+\setstretch{1.5}
+    \item $31\sin\theta$
+    \item $31\cos\theta$
+    \item $\dfrac{31}{\tan\theta}$
+    \item $31\tan\theta$
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: 17/12, 1.416, 1.417 | Advanced Math; Equivalent expressions; Hard
+$$\dfrac{\sqrt[3]{x^5}\cdot x^{\frac{1}{2}}}{\sqrt[4]{x^3}}=x^n$$
+The given equation is true for all $x>0$, where $n$ is a constant. What is the value of $n$?
+}
+
+\newquestion{Original.1 M2\#}{ % right answer: B | Geometry and Trigonometry; Area and volume; Hard
+A cylindrical tank with a radius of 3 meters contains water to a depth of 8 meters. All of the water is pumped into an empty tank shaped like a right circular cone, with the vertex pointing down. The cone has a height of 12 meters and its top has a radius of 6 meters. Which of the following is closest to the depth, in meters, of the water in the cone?
+\begin{choices}
+    \item 8.0
+    \item 9.5
+    \item 10.5
+    \item 12.0
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: B | Problem-Solving and Data Analysis; Percentages; Hard
+In 2023, 30\% of the members of a hiking club were seniors. From 2023 to 2024, the number of members who were seniors increased by 40\%, and the number of members who were not seniors decreased by 10\%. What percent of the club's members in 2024 were seniors?
+\begin{choices}
+    \item 36\%
+    \item 40\%
+    \item 42\%
+    \item 46\%
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: D | Advanced Math; Nonlinear functions; Hard
+A biologist models the mass of algae in a tank, in grams, $t$ days after the start of an experiment with the exponential function $f$, where \mbox{$f(t)=ab^t$} and $a$ and $b$ are positive constants. According to the model, \mbox{$f(2)=450$} and \mbox{$f(5)=1{,}518.75$}. Which of the following is closest to $f(8)$?
+\begin{choices}
+    \item 2,587.5
+    \item 3,037.5
+    \item 4,556.3
+    \item 5,125.8
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: 96/13, 7.384, 7.385 | Algebra; Linear functions; Hard
+\begin{center}
+\setstretch{1.15}
+\begin{tabular}{|c|c|}
+\hline
+$x$ & $f(x)$ \\ \hline
+3 & 22 \\ \hline
+12 & $-8$ \\ \hline
+$a$ & $a$ \\ \hline
+\end{tabular}
+\end{center}
+For the linear function $f$, the table shows three values of $x$ and their corresponding values of $f(x)$, where $a$ is a constant. What is the value of $a$?
+}
+
+\newquestion{Original.1 M2\#}{ % right answer: D | Advanced Math; Equivalent expressions; Hard
+Which of the following is a factor of \mbox{$16a^{10}-81a^2b^8$}?
+\begin{choices}
+    \item $2a^4-3b^4$
+    \item $4a^2+9b^2$
+    \item $4a^4-3b^4$
+    \item $2a^2+3b^2$
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: 3/4, .75 | Geometry and Trigonometry; Circles; Hard
+Points $A$ and $B$ lie on a circle with center $O$. The length of minor arc $AB$ is $9\pi$ units, and the area of sector $AOB$ is $54\pi$ square units. The measure of angle $AOB$ is $k\pi$ radians, where \mbox{$0<k<1$}. What is the value of $k$?
+}
+
+\newquestion{Original.1 M2\#}{ % right answer: C | Problem-Solving and Data Analysis; Probability and conditional probability; Hard
+In a study, 35\% of the 400 participants received a new treatment and the rest received a placebo. Of the participants who received the treatment, 60\% showed improvement. Of the participants who received the placebo, 20\% showed improvement. If one of the participants who showed improvement is selected at random, which of the following is closest to the probability that this participant received the treatment?
+\begin{choices}
+    \item 0.35
+    \item 0.60
+    \item 0.62
+    \item 0.84
+\end{choices}}
+
+\newquestion{Original.1 M2\#}{ % right answer: -8 | Advanced Math; Nonlinear equations in one variable and systems; Hard
+$$\dfrac{x}{x-3}+\dfrac{2}{x+3}=\dfrac{18}{x^2-9}$$
+What is the solution to the given equation?
+}
+
+\newquestion{Original.1 M2\#}{ % right answer: 70 | Algebra; Linear inequalities in one or two variables; Hard
+A truck can carry at most 1,200 pounds of boxes. Each small box weighs 3 pounds, and each large box weighs 8 pounds. For a delivery, the number of small boxes on the truck must be at least 3 times the number of large boxes. What is the maximum number of large boxes the truck can carry on this delivery?
+}
+
+\newquestion{Original.1 M2\#}{ % right answer: A | Advanced Math; Nonlinear equations in one variable and systems; Hard
+$$x^2+2kx+3k+10=0$$
+In the given equation, $k$ is a constant. For how many integer values of $k$ does the equation have no real solutions?
+\begin{choices}
+    \item 6
+    \item 7
+    \item 8
+    \item 9
+\end{choices}}
+
+\end{multicols}
+\end{document}

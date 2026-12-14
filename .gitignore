@@ -1,0 +1,46 @@
+# Code-only repository. Everything is ignored except the paths re-included below,
+# so the Drive backup, College Board exports, databases, OCR caches, student data
+# and generated worksheets (which contain copyrighted questions) can never be added.
+/*
+
+!/.gitignore
+!/README.md
+# HANDOFF.md stays local (internal working notes).
+
+# Build pipeline: scripts and the uv environment definition only (no data, no .venv)
+!/_build/
+/_build/*
+!/_build/pyproject.toml
+!/_build/uv.lock
+# HOLD: _build/scripts/ is not published until its privacy review is done.
+
+# Library: schema and design notes only (library.db is rebuilt from the scripts)
+!/Tutoring Library/
+/Tutoring Library/*
+!/Tutoring Library/schema.sql
+!/Tutoring Library/SCHEMA.md
+
+# Original (non-official) worksheet sources; compiled PDFs are build outputs
+!/Tutoring Library/worksheets/
+
+# Shared worksheet renderer and the RascoLearn app (its data/ folder is ignored below)
+!/tutor/
+!/rascolearn/
+/rascolearn/data/
+
+# Never commit these, wherever they appear
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.pdf
+*.png
+*.jpg
+*.xlsx
+*.log
+teacher-key-password.txt
+__pycache__/
+.DS_Store
+.venv/

@@ -1,0 +1,14 @@
+[project]
+name = "tutoring-library-build"
+version = "0.1.0"
+description = "RascoDB build pipeline: catalog, text extraction and OCR, library.db, verification loads"
+requires-python = ">=3.11"
+dependencies = [
+    "ocrmac>=1.0.1",
+    "openpyxl>=3.1",
+    "pypdf[crypto]>=7.1.1",
+]
+
+# Scripts are run directly, e.g.:  uv run --project _build python -I _build/scripts/build_db.py "<root>" --force
+[tool.uv]
+package = false

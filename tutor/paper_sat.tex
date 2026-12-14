@@ -1,0 +1,95 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=1.05in,bottom=0.7in,left=0.5in,right=0.5in,headheight=0.5in,footskip=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{adjustbox,amsmath,amssymb,enumitem,fancyhdr,lastpage,microtype,multicol,ragged2e,refcount,setspace,tikz}
+\usepackage[none]{hyphenat}
+\usetikzlibrary{calc}
+
+% Page geometry and visual style from the Paper SAT math module references.
+\definecolor{mastheadgray}{gray}{0.95}
+\definecolor{questiongray}{gray}{0.73}
+\newcommand{\headingfont}{\fontfamily{phv}\selectfont}
+\DeclareMathOperator{\lcm}{lcm}
+\providecommand{\degree}{^{\circ}}
+%% METADATA %%
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{%
+  \begin{tikzpicture}[overlay]
+    \coordinate (masthead-top-left) at (2.2mm,11.5mm);
+    \coordinate (masthead-bottom-right) at (188.4mm,-3.2mm);
+    \coordinate (masthead-center) at ($(masthead-top-left)!0.5!(masthead-bottom-right)$);
+    \fill[mastheadgray] (masthead-top-left) rectangle (masthead-bottom-right);
+    \fill[black] (masthead-top-left) rectangle (6.2mm,-3.2mm);
+    \fill[black] (184.4mm,11.5mm) rectangle (masthead-bottom-right);
+    \foreach \offset in {-40mm,40mm} {
+      \fill[white] ($(masthead-center)+(\offset,6.5mm)$)
+        -- ++(6.5mm,-6.5mm) -- ++(-6.5mm,-6.5mm) -- ++(-6.5mm,6.5mm) -- cycle;
+    }
+    \node[font=\headingfont\bfseries,scale=4.2,inner sep=0pt] at (13mm,3.6mm) {\worksheetmodule};
+    \node[font=\headingfont\bfseries,scale=4.2,inner sep=0pt] at (177mm,3.6mm) {\worksheetmodule};
+    \node[align=center,font=\headingfont,inner sep=0pt] at (masthead-center) {%
+      \adjustbox{max width=104mm}{\textbf{\worksheettitle}}%
+      \ifx\worksheetsubtitle\empty\else\\[1.8pt]\adjustbox{max width=104mm}{\worksheetsubtitle}\fi};
+  \end{tikzpicture}%
+}
+\fancyfoot[C]{%
+  \begin{tikzpicture}[overlay,remember picture,x=1pt,y=1pt]
+    \node[anchor=south west,inner sep=0pt,font=\headingfont\bfseries]
+      at ($(current page.south west)+(42,34)$) {\adjustbox{max width=220pt}{\worksheetfooter}};
+    \node[anchor=south,inner sep=0pt,font=\headingfont\bfseries]
+      at ($(current page.south)+(0,34)$) {\thepage};
+    \ifnum\value{page}<\getpagerefnumber{LastPage}\relax
+      \coordinate (arrowtip) at ($(current page.south east)+(-42,37)$);
+      \fill[questiongray] (arrowtip) -- ++(-10,10) -- ++(0,-3) -- ++(-70,0)
+        -- ++(0,-14) -- ++(70,0) -- ++(0,-3) -- cycle;
+      \node[font=\headingfont\bfseries,text=white,inner sep=0pt]
+        at ($(arrowtip)+(-42,0)$) {\textls[100]{CONTINUE}};
+    \fi
+  \end{tikzpicture}%
+}
+
+\setlength{\columnsep}{12pt}
+\setlength{\columnseprule}{0.4pt}
+\def\columnseprulecolor{\color{gray}}
+\setlength{\multicolsep}{0pt}
+\raggedcolumns
+\newcounter{question}
+\newsavebox{\questionbox}
+\newenvironment{worksheetchoices}{%
+  \begin{enumerate}[label=\Alph*),align=left,leftmargin=*,labelsep=2mm,itemsep=3pt,topsep=4pt,parsep=0pt]
+}{\end{enumerate}}
+\newcommand{\worksheetquestion}[2]{%
+  \stepcounter{question}%
+  \begin{lrbox}{\questionbox}%
+    \begin{minipage}{\linewidth}%
+      \begingroup\setlength{\fboxsep}{0pt}%
+      \noindent\hspace*{6pt}%
+      \colorbox{black}{\rule[-3pt]{0pt}{12pt}\makebox[20pt]{\color{white}\thequestion}}%
+      \colorbox{questiongray}{%
+        \rule[-3pt]{0pt}{12pt}%
+        \makebox[\dimexpr\linewidth-32pt\relax]{%
+          \adjustbox{max width=\dimexpr\linewidth-42pt\relax}{\headingfont\small\textcolor{questiongray}{#1}}}}%
+      \par\endgroup\vspace{6pt}%
+      \noindent\hspace*{25pt}%
+      \begin{minipage}{\dimexpr\linewidth-31pt\relax}
+        \RaggedRight\setstretch{1.05}\setlength{\parskip}{6pt}%
+        #2
+      \end{minipage}\par
+    \end{minipage}%
+  \end{lrbox}%
+  \ifdim\dimexpr\ht\questionbox+\dp\questionbox\relax>\textheight
+    \PackageError{worksheet}{Question \thequestion\space is too tall for one column}{Shorten the item.}%
+  \fi
+  \noindent\usebox{\questionbox}\par\addvspace{32pt}%
+}
+
+\begin{document}
+% Use the full left column before placing questions in the right column.
+\begin{multicols*}{2}
+%% QUESTIONS %%
+\end{multicols*}
+\end{document}
